@@ -18,7 +18,7 @@ Esta solución consiste en una API REST desarrollada en .NET 8 utilizando una ar
     ```bash
     cp .env.example .env
     ```
-3.  Edite el archivo `.env` y configure las variables de entorno (especialmente la contraseña de SQL Server).
+3.  Edite el archivo `.env` si desea personalizar la conexion de bd y configure las variables de entorno (especialmente la contraseña de SQL Server).
 
 4.  Subir los contenedores:
     ```bash
@@ -30,6 +30,5 @@ La solución está diseñada para ser Plug & Play. No es necesario ejecutar scri
 
 # la API (Swagger)
 se puede probar los endpoints (GET, POST, PUT) desde la interfaz de Swagger:
-[http://localhost:8080/swagger](http://localhost:8080/swagger)
-
+http://localhost:5000/swagger
 
