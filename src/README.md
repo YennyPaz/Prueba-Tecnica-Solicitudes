@@ -5,16 +5,22 @@ Esta solución consiste en una API REST desarrollada en .NET 8 utilizando una ar
 # Requisitos Previos
 1. docker-desktop iniciado.
 2. git instalado.
+3. .NET 8 SDK (para desarrollo local).
 
-# Instalación y Ejecución Para subir API y Base de Datos
+# Instalación y Ejecución
 
 1.  Clonar el repositorio:
-    ```bash
-    git clone [https://github.com/TU_USUARIO/TU_REPO.git](https://github.com/TU_USUARIO/TU_REPO.git)
+     ```bash
+    git clone https://github.com/YennyPaz/Prueba-Tecnica-Solicitudes.git
     cd Solicitudes
     ```
+2.  Copie el archivo `.env.example` y renómbrelo como `.env`:
+    ```bash
+    cp .env.example .env
+    ```
+3.  Edite el archivo `.env` y configure las variables de entorno (especialmente la contraseña de SQL Server).
 
-2.  subit los contenedores:
+4.  Subir los contenedores:
     ```bash
     docker-compose up --build
     ```

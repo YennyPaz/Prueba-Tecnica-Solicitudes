@@ -5,22 +5,31 @@ services:
       context: .
       dockerfile: src/Solicitudes.Api/Dockerfile
     container_name: solicitudes-api
+   
     ports:
-      - "5000:8080"
+      - "${API_EXTERNAL_PORT}:8080"
     depends_on:
-      - sqlserver
+      sqlserver:
+        condition: service_healthy
     environment:
-      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENV}
-      ConnectionStrings__Default: "Server=sqlserver;Database=${DB_NAME};User=${DB_USER};Password=${SQLSERVER_PASSWORD};TrustServerCertificate=True;"
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENV}
+      - ConnectionStrings__Default=Server=sqlserver;Database=${DB_NAME};User Id=${DB_USER};Password=${SQLSERVER_PASSWORD};TrustServerCertificate=True;
 
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: solicitudes-sqlserver
+    env_file: .env
     ports:
       - "1433:1433"
     environment:
-      ACCEPT_EULA: "Y"
-      SA_PASSWORD: ${SQLSERVER_PASSWORD}
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${SQLSERVER_PASSWORD}
+  
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "${SQLSERVER_PASSWORD}", "-C", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     volumes:
       - sqlserver_data:/var/opt/mssql
 

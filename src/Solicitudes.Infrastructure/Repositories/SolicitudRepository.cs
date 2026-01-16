@@ -33,7 +33,7 @@ namespace Solicitudes.Infrastructure.Repositories
 
         public async Task SaveChangesAsync()
         {
-            await SaveChangesAsync();
+            await _context.SaveChangesAsync();
         }
     }
 }

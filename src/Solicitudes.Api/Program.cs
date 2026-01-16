@@ -5,8 +5,15 @@ using Solicitudes.Infrastructure.Persistence;
 using Solicitudes.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddEnvironmentVariables();
 
 var connectionString = builder.Configuration.GetConnectionString("Default");
+Console.WriteLine($"DEBUG: Connection String = {connectionString}");
+if (string.IsNullOrEmpty(connectionString))
+{
+
+    throw new InvalidOperationException("error cadena de conexion.");
+}
 
 builder.Services.AddDbContext<SolicitudDbContext>(options =>
     options.UseSqlServer(connectionString));
@@ -18,6 +25,17 @@ builder.Services.AddDbContext<SolicitudDbContext>(options =>
 
 builder.Services.AddScoped<SolicitudService>();
 builder.Services.AddScoped<ISolicitudRepository, SolicitudRepository>();
+
+// Configurar CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -43,6 +61,11 @@ using (var scope = app.Services.CreateScope())
         {
             retries--;
             logger.LogWarning($"SQL Server no está listo todavía. Reintentando... ({retries} intentos restantes)");
+            logger.LogWarning($"Error: {ex.Message}");
+            if (ex.InnerException != null)
+            {
+                logger.LogWarning($"Inner Exception: {ex.InnerException.Message}");
+            }
             if (retries == 0)
             {
                 logger.LogError(ex, "No se pudo conectar a SQL Server después de varios intentos.");
@@ -54,6 +77,9 @@ using (var scope = app.Services.CreateScope())
 }
 app.UseSwagger();
 app.UseSwaggerUI();
+
+// Habilitar CORS
+app.UseCors("AllowAll");
 
 app.MapControllers();
 
