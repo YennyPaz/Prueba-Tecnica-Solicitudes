@@ -1,0 +1,28 @@
+services:
+  solicitudes.api:
+    image: solicitudesapi:latest
+    build:
+      context: .
+      dockerfile: src/Solicitudes.Api/Dockerfile
+    container_name: solicitudes-api
+    ports:
+      - "5000:8080"
+    depends_on:
+      - sqlserver
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENV}
+      ConnectionStrings__Default: "Server=sqlserver;Database=${DB_NAME};User=${DB_USER};Password=${SQLSERVER_PASSWORD};TrustServerCertificate=True;"
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: solicitudes-sqlserver
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: ${SQLSERVER_PASSWORD}
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+volumes:
+  sqlserver_data:
