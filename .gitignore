@@ -10,5 +10,8 @@
 # Docker
 .dockerignore
 
-# Archivos de entorno 
+# Archivos de entorno y configuración sensible
 .env
+appsettings.Development.json
+/.gitignore
+/.gitignore
